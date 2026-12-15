@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEAMLEADER Logistics Pvt Ltd — Sales Visit Tracker</title>
+  <style>
+    :root {
+      --navy: #0a1f6e;
+      --navy-dark: #07164f;
+      --orange: #f36f21;
+      --orange-hover: #d95b12;
+      --blue-accent: #1b6ca8;
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --border: #dfe4ee;
+      --text: #1c2434;
+      --muted: #5f6c80;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --info: #1d4ed8;
+      --info-bg: #dbeafe;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(10, 31, 110, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 3px solid var(--orange);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-block { display: flex; flex-direction: column; }
+
+    .logo-wordmark {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .logo-team { color: #000080; }
+    .logo-leader { color: var(--orange); }
+    .logo-sub {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #1f3b6f;
+      letter-spacing: 0;
+    }
+
+    .logo-tagline {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 2px;
+      color: var(--muted);
+    }
+
+    .tag-orange { color: var(--orange); }
+    .tag-blue { color: var(--blue-accent); }
+
+    .company-address {
+      font-size: 0.84rem;
+      color: #1f3b6f;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .company-address .contact-row { margin-top: 2px; }
+    .company-address .sep { margin: 0 6px; color: var(--border); }
+    .company-address a { color: #1d4ed8; text-decoration: underline; }
+
+    /* Toolbar */
+    .toolbar-wrap {
+      background: linear-gradient(135deg, var(--navy) 0%, #153594 100%);
+      color: #fff;
+    }
+
+    .toolbar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-title h1 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+    .toolbar-title p { margin: 2px 0 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.82); }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--orange-hover); }
+
+    .toolbar .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .toolbar .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--navy); background: #f8faff; }
+
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    .btn-ghost:hover { background: #edf1f7; color: var(--text); }
+
+    .btn-small { padding: 6px 10px; font-size: 0.8rem; }
+    .btn-danger-text { color: var(--danger); border-color: transparent; background: transparent; }
+    .btn-danger-text:hover { background: var(--danger-bg); }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-card.kpi-accent { border-left-color: var(--orange); }
+    .kpi-card.kpi-success { border-left-color: var(--success); }
+    .kpi-card.kpi-warn { border-left-color: var(--warn); }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-inputs { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+    .filter-inputs input,
+    .filter-inputs select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    #filterSearch { min-width: 220px; flex: 1; }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .toggle-btn {
+      padding: 7px 14px;
+      border: none;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active { background: var(--navy); color: #fff; }
+
+    /* Cards Grid */
+    .visits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .visit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .visit-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .visit-client { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .visit-meta-line { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-scheduled { background: #e0e7ff; color: #3730a3; }
+    .status-interested { background: var(--info-bg); color: var(--info); }
+    .status-quotation { background: #ffedd5; color: #c2410c; }
+    .status-negotiation { background: var(--warn-bg); color: var(--warn); }
+    .status-followup { background: #fef9c3; color: #854d0e; }
+    .status-won { background: var(--success-bg); color: var(--success); }
+    .status-lost { background: var(--danger-bg); color: var(--danger); }
+
+    .visit-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 0.84rem;
+      border-top: 1px solid #eef2f7;
+      border-bottom: 1px solid #eef2f7;
+      padding: 10px 0;
+    }
+
+    .visit-details div strong {
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+    }
+
+    .visit-notes {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--orange);
+    }
+
+    .visit-card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .quick-status-select {
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .visits-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .visits-table th {
+      background: #f1f5f9;
+      color: var(--navy);
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid var(--border);
+    }
+    .visits-table td { padding: 10px 12px; border-bottom: 1px solid #eef2f7; vertical-align: top; }
+    .visits-table tr:hover td { background: #fafcff; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 22, 79, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+
+    .modal-header h2 { margin: 0; font-size: 1.15rem; color: var(--navy); }
+    .icon-close { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--muted); }
+    .visit-form { padding: 18px 20px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 16px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full-width { margin-top: 12px; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: #334155; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: 2px solid rgba(243, 111, 33, 0.25);
+      border-color: var(--orange);
+    }
+
+    .input-with-btn { display: flex; gap: 6px; }
+    .input-with-btn input { flex: 1; }
+    .muted-hint { font-size: 0.74rem; color: var(--muted); }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 200;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .company-address { text-align: left; }
+      .visits-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .toolbar-actions, .filter-bar, .visit-card-actions, .no-print, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .site-header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo-wordmark">
+          <span class="logo-team">TEAM</span><span class="logo-leader">LEADER</span>
+          <span class="logo-sub">Logistics Pvt Ltd</span>
+        </div>
+        <div class="logo-tagline">
+          &ldquo;<span class="tag-orange">Together</span> <span class="tag-blue">we can</span>&rdquo;
+        </div>
+      </div>
+
+      <div class="company-address">
+        <div>SCF 2, 1st Floor, Phase-2, Urban Estate Market,</div>
+        <div>Above Union Bank Of India, Ludhiana-141010 Punjab {India}</div>
+        <div class="contact-row">
+          <span><strong>Contact No:</strong> 0161-4078942 Ext. 209</span>
+          <span class="sep">|</span>
+          <span><strong>Website:</strong> <a href="https://www.teamleader.in" target="_blank" rel="noopener">www.teamleader.in</a></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="toolbar-title">
+        <h1>Sales Visit Update Portal</h1>
+        <p>Log client meetings, update visit status &amp; track follow-ups</p>
+      </div>
+      <div class="toolbar-actions">
+        <button id="btnPrint" class="btn btn-outline" type="button">Print Report</button>
+        <button id="btnExportCsv" class="btn btn-outline" type="button">Export CSV</button>
+        <button id="btnNewVisit" class="btn btn-primary" type="button">+ Log Sales Visit</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Sales Visit Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Visits</span>
+        <strong class="kpi-value" id="kpiTotal">0</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Today's Visits</span>
+        <strong class="kpi-value" id="kpiToday">0</strong>
+      </div>
+      <div class="kpi-card kpi-accent">
+        <span class="kpi-label">Interested / Quotation</span>
+        <strong class="kpi-value" id="kpiPipeline">0</strong>
+      </div>
+      <div class="kpi-card kpi-success">
+        <span class="kpi-label">Closed Won</span>
+        <strong class="kpi-value" id="kpiWon">0</strong>
+      </div>
+      <div class="kpi-card kpi-warn">
+        <span class="kpi-label">Follow-ups Due</span>
+        <strong class="kpi-value" id="kpiFollowup">0</strong>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="filter-inputs">
+        <input type="search" id="filterSearch" placeholder="Search client, salesperson, location, notes..." />
+        <select id="filterSalesperson">
+          <option value="">All Salespersons</option>
+        </select>
+        <select id="filterStatus">
+          <option value="">All Statuses</option>
+          <option value="Scheduled">Scheduled</option>
+          <option value="Visited - Interested">Visited - Interested</option>
+          <option value="Quotation Sent">Quotation Sent</option>
+          <option value="Negotiation">Negotiation</option>
+          <option value="Follow-up Required">Follow-up Required</option>
+          <option value="Closed Won">Closed Won</option>
+          <option value="Closed Lost">Closed Lost</option>
+        </select>
+        <input type="date" id="filterFrom" title="From Date" />
+        <input type="date" id="filterTo" title="To Date" />
+        <button id="btnClearFilters" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button id="viewCardsBtn" class="toggle-btn active" type="button">Cards</button>
+        <button id="viewTableBtn" class="toggle-btn" type="button">Table</button>
+      </div>
+    </section>
+
+    <section id="visitsContainer" class="visits-grid"></section>
+
+    <section id="visitsTableWrap" class="table-wrap hidden">
+      <table class="visits-table">
+        <thead>
+          <tr>
+            <th>Date / Time</th>
+            <th>Salesperson</th>
+            <th>Client &amp; Contact</th>
+            <th>Location</th>
+            <th>Service &amp; Purpose</th>
+            <th>Status</th>
+            <th>Est. Value (&#8377;)</th>
+            <th>Next Follow-up</th>
+            <th class="no-print">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="visitsTableBody"></tbody>
+      </table>
+    </section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <p>No sales visits match your current filters.</p>
+      <button id="btnEmptyAdd" class="btn btn-primary" type="button">+ Log First Visit</button>
+    </div>
+  </main>
+
+  <div id="visitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Log New Sales Visit</h2>
+        <button id="btnCloseModal" class="icon-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="visitForm" class="visit-form">
+        <input type="hidden" id="visitId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="salesperson">Salesperson Name *</label>
+            <input type="text" id="salesperson" required list="salespersonSuggestions" placeholder="e.g. Rajesh Sharma" />
+            <datalist id="salespersonSuggestions"></datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="client_name">Client / Company Name *</label>
+            <input type="text" id="client_name" required placeholder="e.g. Vardhman Textiles Ltd." />
+          </div>
+
+          <div class="form-group">
+            <label for="visit_date">Visit Date *</label>
+            <input type="date" id="visit_date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="visit_time">Visit Time</label>
+            <input type="time" id="visit_time" />
+          </div>
+
+          <div class="form-group">
+            <label for="contact_person">Contact Person</label>
+            <input type="text" id="contact_person" placeholder="e.g. Mr. Amit Jain" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone / Mobile</label>
+            <input type="tel" id="phone" placeholder="e.g. 98140-11223" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="client@company.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Client Location / Area</label>
+            <div class="input-with-btn">
+              <input type="text" id="location" placeholder="e.g. Focal Point Phase IV, Ludhiana" />
+              <button type="button" id="btnGps" class="btn btn-small btn-outline" title="Capture current GPS coordinates">GPS</button>
+            </div>
+            <small id="gpsDisplay" class="muted-hint"></small>
+            <input type="hidden" id="gps_coords" />
+          </div>
+
+          <div class="form-group">
+            <label for="service_type">Logistics Service</label>
+            <select id="service_type">
+              <option value="FTL (Full Truck Load)">FTL (Full Truck Load)</option>
+              <option value="PTL / Express Cargo">PTL / Express Cargo</option>
+              <option value="Container / Sea Freight">Container / Sea Freight</option>
+              <option value="Air Freight & Customs">Air Freight &amp; Customs</option>
+              <option value="Warehousing & Distribution">Warehousing &amp; Distribution</option>
+              <option value="FTL & Warehousing">FTL &amp; Warehousing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="purpose">Visit Purpose</label>
+            <select id="purpose">
+              <option value="Cold Call">Cold Call</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Quotation Discussion">Quotation Discussion</option>
+              <option value="Contract Renewal">Contract Renewal</option>
+              <option value="Account Review">Account Review</option>
+              <option value="Issue Resolution">Issue Resolution</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Visit Status *</label>
+            <select id="status" required>
+              <option value="Scheduled">Scheduled</option>
+              <option value="Visited - Interested">Visited - Interested</option>
+              <option value="Quotation Sent">Quotation Sent</option>
+              <option value="Negotiation">Negotiation</option>
+              <option value="Follow-up Required">Follow-up Required</option>
+              <option value="Closed Won">Closed Won</option>
+              <option value="Closed Lost">Closed Lost</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="potential_value">Est. Monthly / Deal Value (&#8377;)</label>
+            <input type="number" id="potential_value" min="0" step="500" placeholder="e.g. 250000" />
+          </div>
+
+          <div class="form-group">
+            <label for="next_followup">Next Follow-up Date</label>
+            <input type="date" id="next_followup" />
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="notes">Meeting Notes / Remarks</label>
+          <textarea id="notes" rows="3" placeholder="Key discussion points, lane requirements, rates shared, next steps..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btnCancelModal" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="btnSaveVisit" class="btn btn-primary">Save Visit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <p>
+      <strong>TEAMLEADER Logistics Pvt Ltd</strong> &mdash; &ldquo;Together we can&rdquo; |
+      SCF 2, 1st Floor, Phase-2, Urban Estate Market, Above Union Bank Of India, Ludhiana-141010 Punjab {India} |
+      Contact: 0161-4078942 Ext. 209 | www.teamleader.in
+    </p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "teamleader_sales_visits_v1";
+
+    const STATUS_CLASS = {
+      "Scheduled": "status-scheduled",
+      "Visited - Interested": "status-interested",
+      "Quotation Sent": "status-quotation",
+      "Negotiation": "status-negotiation",
+      "Follow-up Required": "status-followup",
+      "Closed Won": "status-won",
+      "Closed Lost": "status-lost",
+    };
+
+    const ALL_STATUSES = Object.keys(STATUS_CLASS);
+    const el = (id) => document.getElementById(id);
+
+    const state = {
+      allVisits: [],
+      filteredVisits: [],
+      viewMode: "cards",
+    };
+
+    function todayISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const off = d.getTimezoneOffset();
+      return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatINR(val) {
+      const num = Number(val || 0);
+      if (!num) return "—";
+      return "₹" + num.toLocaleString("en-IN");
+    }
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function getSeedVisits() {
+      return [
+        {
+          id: 1,
+          salesperson: "Rajesh Sharma",
+          visit_date: todayISO(0),
+          visit_time: "10:30",
+          client_name: "Vardhman Textiles Ltd.",
+          contact_person: "Mr. Amit Jain",
+          phone: "98140-11223",
+          email: "amit.jain@vardhmantextiles.example",
+          location: "Focal Point Phase IV, Ludhiana",
+          gps_coords: "",
+          service_type: "FTL & Warehousing",
+          purpose: "Quotation Discussion",
+          status: "Quotation Sent",
+          potential_value: 450000,
+          next_followup: todayISO(2),
+          notes: "Discussed monthly 12-truck FTL movement Ludhiana to Nhava Sheva & Mundra.",
+        },
+        {
+          id: 2,
+          salesperson: "Simranjeet Kaur",
+          visit_date: todayISO(0),
+          visit_time: "14:15",
+          client_name: "Hero Cycles Industrial Unit",
+          contact_person: "Ms. Neha Verma",
+          phone: "98765-44321",
+          email: "neha.v@herocycles.example",
+          location: "G.T. Road, Ludhiana",
+          gps_coords: "",
+          service_type: "PTL / Express Cargo",
+          purpose: "Follow-up",
+          status: "Visited - Interested",
+          potential_value: 185000,
+          next_followup: todayISO(1),
+          notes: "Client needs pan-India PTL dispatch rates for dealer network.",
+        },
+        {
+          id: 3,
+          salesperson: "Vikram Malhotra",
+          visit_date: todayISO(-1),
+          visit_time: "11:00",
+          client_name: "Avon Auto Parts Pvt. Ltd.",
+          contact_person: "Mr. Gurpreet Singh",
+          phone: "98155-77889",
+          email: "gurpreet@avonauto.example",
+          location: "Industrial Area-B, Ludhiana",
+          gps_coords: "",
+          service_type: "Container / Sea Freight",
+          purpose: "Contract Renewal",
+          status: "Closed Won",
+          potential_value: 720000,
+          next_followup: todayISO(30),
+          notes: "Annual export container movement contract signed for Q1-Q4.",
+        },
+        {
+          id: 4,
+          salesperson: "Rajesh Sharma",
+          visit_date: todayISO(1),
+          visit_time: "16:00",
+          client_name: "Oswal Woollen Mills",
+          contact_person: "Mr. Sanjeev Kapoor",
+          phone: "98720-55661",
+          email: "sanjeev@owm.example",
+          location: "Sherpur Chowk, Ludhiana",
+          gps_coords: "",
+          service_type: "Air Freight & Customs",
+          purpose: "Cold Call",
+          status: "Scheduled",
+          potential_value: 300000,
+          next_followup: todayISO(4),
+          notes: "Initial introduction meeting for urgent European air shipments.",
+        },
+      ];
+    }
+
+    function loadVisits() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        state.allVisits = getSeedVisits();
+        persistVisits();
+      } else {
+        try {
+          state.allVisits = JSON.parse(raw) || [];
+        } catch {
+          state.allVisits = getSeedVisits();
+        }
+      }
+      applyFiltersAndRender();
+    }
+
+    function persistVisits() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.allVisits));
+    }
+
+    function applyFiltersAndRender() {
+      const q = el("filterSearch").value.trim().toLowerCase();
+      const sp = el("filterSalesperson").value;
+      const st = el("filterStatus").value;
+      const from = el("filterFrom").value;
+      const to = el("filterTo").value;
+
+      state.filteredVisits = state.allVisits
+        .filter((v) => {
+          if (sp && v.salesperson !== sp) return false;
+          if (st && v.status !== st) return false;
+          if (from && v.visit_date < from) return false;
+          if (to && v.visit_date > to) return false;
+          if (q) {
+            const hay = [v.client_name, v.salesperson, v.location, v.contact_person, v.notes]
+              .join(" ")
+              .toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const d = (b.visit_date || "").localeCompare(a.visit_date || "");
+          if (d !== 0) return d;
+          const t = (b.visit_time || "").localeCompare(a.visit_time || "");
+          if (t !== 0) return t;
+          return (b.id || 0) - (a.id || 0);
+        });
+
+      renderAll();
+    }
+
+    function updateSalespersonOptions() {
+      const current = el("filterSalesperson").value;
+      const names = [...new Set(state.allVisits.map((v) => v.salesperson).filter(Boolean))].sort();
+
+      const select = el("filterSalesperson");
+      select.innerHTML = '<option value="">All Salespersons</option>';
+      names.forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+      select.value = current;
+
+      el("salespersonSuggestions").innerHTML = names
+        .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+        .join("");
+    }
+
+    function renderKPIs() {
+      const today = todayISO(0);
+      const list = state.filteredVisits;
+      el("kpiTotal").textContent = list.length;
+      el("kpiToday").textContent = list.filter((v) => v.visit_date === today).length;
+      el("kpiPipeline").textContent = list.filter((v) =>
+        ["Visited - Interested", "Quotation Sent", "Negotiation"].includes(v.status)
+      ).length;
+      el("kpiWon").textContent = list.filter((v) => v.status === "Closed Won").length;
+      el("kpiFollowup").textContent = list.filter(
+        (v) => v.next_followup && v.next_followup <= today && !["Closed Won", "Closed Lost"].includes(v.status)
+      ).length;
+    }
+
+    function buildStatusOptions(current) {
+      return ALL_STATUSES.map(
+        (s) => `<option value="${escapeHtml(s)}" ${s === current ? "selected" : ""}>${escapeHtml(s)}</option>`
+      ).join("");
+    }
+
+    function renderCards() {
+      el("visitsContainer").innerHTML = state.filteredVisits
+        .map((v) => {
+          const badgeCls = STATUS_CLASS[v.status] || "status-scheduled";
+          return `
+          <article class="visit-card">
+            <div class="visit-card-top">
+              <div>
+                <h3 class="visit-client">${escapeHtml(v.client_name)}</h3>
+                <div class="visit-meta-line">
+                  <strong>${escapeHtml(v.salesperson)}</strong> &bull;
+                  ${escapeHtml(v.visit_date)}${v.visit_time ? " at " + escapeHtml(v.visit_time) : ""}
+                </div>
+              </div>
+              <span class="status-badge ${badgeCls}">${escapeHtml(v.status)}</span>
+            </div>
+
+            <div class="visit-details">
+              <div><strong>Contact</strong>${escapeHtml(v.contact_person || "—")}${v.phone ? " (" + escapeHtml(v.phone) + ")" : ""}</div>
+              <div><strong>Location</strong>${escapeHtml(v.location || "—")}${v.gps_coords ? ` <small title="${escapeHtml(v.gps_coords)}">[GPS]</small>` : ""}</div>
+              <div><strong>Service</strong>${escapeHtml(v.service_type || "—")}</div>
+              <div><strong>Purpose</strong>${escapeHtml(v.purpose || "—")}</div>
+              <div><strong>Est. Value</strong>${formatINR(v.potential_value)}</div>
+              <div><strong>Next Follow-up</strong>${escapeHtml(v.next_followup || "—")}</div>
+            </div>
+
+            ${v.notes ? `<div class="visit-notes">${escapeHtml(v.notes)}</div>` : ""}
+
+            <div class="visit-card-actions no-print">
+              <select class="quick-status-select" data-id="${v.id}" aria-label="Quick update status">
+                ${buildStatusOptions(v.status)}
+              </select>
+              <div>
+                <button class="btn btn-small btn-outline btn-edit" data-id="${v.id}" type="button">Edit</button>
+                <button class="btn btn-small btn-danger-text btn-delete" data-id="${v.id}" type="button">Delete</button>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join("");
+    }
+
+    function renderTable() {
+      el("visitsTableBody").innerHTML = state.filteredVisits
+        .map((v) => {
+          const badgeCls = STATUS_CLASS[v.status] || "status-scheduled";
+          return `
+          <tr>
+            <td>${escapeHtml(v.visit_date)}<br><small>${escapeHtml(v.visit_time || "")}</small></td>
+            <td><strong>${escapeHtml(v.salesperson)}</strong></td>
+            <td><strong>${escapeHtml(v.client_name)}</strong><br><small>${escapeHtml(v.contact_person || "")} ${escapeHtml(v.phone || "")}</small></td>
+            <td>${escapeHtml(v.location || "—")}</td>
+            <td>${escapeHtml(v.service_type || "—")}<br><small>${escapeHtml(v.purpose || "")}</small></td>
+            <td><span class="status-badge ${badgeCls}">${escapeHtml(v.status)}</span></td>
+            <td>${formatINR(v.potential_value)}</td>
+            <td>${escapeHtml(v.next_followup || "—")}</td>
+            <td class="no-print">
+              <button class="btn btn-small btn-outline btn-edit" data-id="${v.id}" type="button">Edit</button>
+              <button class="btn btn-small btn-danger-text btn-delete" data-id="${v.id}" type="button">Del</button>
+            </td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      updateSalespersonOptions();
+      renderKPIs();
+
+      const empty = el("emptyState");
+      const cardsWrap = el("visitsContainer");
+      const tableWrap = el("visitsTableWrap");
+
+      if (state.filteredVisits.length === 0) {
+        empty.classList.remove("hidden");
+        cardsWrap.classList.add("hidden");
+        tableWrap.classList.add("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      if (state.viewMode === "cards") {
+        cardsWrap.classList.remove("hidden");
+        tableWrap.classList.add("hidden");
+        renderCards();
+      } else {
+        cardsWrap.classList.add("hidden");
+        tableWrap.classList.remove("hidden");
+        renderTable();
+      }
+    }
+
+    function openModal(visit = null) {
+      el("visitForm").reset();
+      el("gpsDisplay").textContent = "";
+
+      if (visit) {
+        el("modalTitle").textContent = "Update Sales Visit";
+        el("visitId").value = visit.id;
+        el("salesperson").value = visit.salesperson || "";
+        el("client_name").value = visit.client_name || "";
+        el("visit_date").value = visit.visit_date || todayISO(0);
+        el("visit_time").value = visit.visit_time || "";
+        el("contact_person").value = visit.contact_person || "";
+        el("phone").value = visit.phone || "";
+        el("email").value = visit.email || "";
+        el("location").value = visit.location || "";
+        el("gps_coords").value = visit.gps_coords || "";
+        if (visit.gps_coords) el("gpsDisplay").textContent = `GPS: ${visit.gps_coords}`;
+        el("service_type").value = visit.service_type || "FTL (Full Truck Load)";
+        el("purpose").value = visit.purpose || "Cold Call";
+        el("status").value = visit.status || "Scheduled";
+        el("potential_value").value = visit.potential_value || "";
+        el("next_followup").value = visit.next_followup || "";
+        el("notes").value = visit.notes || "";
+      } else {
+        el("modalTitle").textContent = "Log New Sales Visit";
+        el("visitId").value = "";
+        el("visit_date").value = todayISO(0);
+        el("visit_time").value = new Date().toTimeString().slice(0, 5);
+        el("salesperson").value = localStorage.getItem("tl_last_salesperson") || "";
+      }
+
+      el("visitModal").classList.remove("hidden");
+      el("client_name").focus();
+    }
+
+    function closeModal() {
+      el("visitModal").classList.add("hidden");
+    }
+
+    function saveVisit(e) {
+      e.preventDefault();
+      const idVal = el("visitId").value;
+      const payload = {
+        salesperson: el("salesperson").value.trim(),
+        client_name: el("client_name").value.trim(),
+        visit_date: el("visit_date").value,
+        visit_time: el("visit_time").value,
+        contact_person: el("contact_person").value.trim(),
+        phone: el("phone").value.trim(),
+        email: el("email").value.trim(),
+        location: el("location").value.trim(),
+        gps_coords: el("gps_coords").value.trim(),
+        service_type: el("service_type").value,
+        purpose: el("purpose").value,
+        status: el("status").value,
+        potential_value: Number(el("potential_value").value || 0),
+        next_followup: el("next_followup").value,
+        notes: el("notes").value.trim(),
+      };
+
+      localStorage.setItem("tl_last_salesperson", payload.salesperson);
+
+      if (idVal) {
+        const id = Number(idVal);
+        const idx = state.allVisits.findIndex((v) => v.id === id);
+        if (idx !== -1) state.allVisits[idx] = { ...state.allVisits[idx], ...payload };
+        showToast("Sales visit updated!");
+      } else {
+        const nextId = state.allVisits.reduce((m, v) => Math.max(m, v.id || 0), 0) + 1;
+        state.allVisits.unshift({ id: nextId, ...payload });
+        showToast("New sales visit logged!");
+      }
+
+      persistVisits();
+      closeModal();
+      applyFiltersAndRender();
+    }
+
+    function quickUpdateStatus(id, status) {
+      const idx = state.allVisits.findIndex((v) => v.id === id);
+      if (idx !== -1) {
+        state.allVisits[idx].status = status;
+        persistVisits();
+        showToast(`Status updated to "${status}"`);
+        applyFiltersAndRender();
+      }
+    }
+
+    function deleteVisit(id) {
+      if (!confirm("Delete this sales visit record?")) return;
+      state.allVisits = state.allVisits.filter((v) => v.id !== id);
+      persistVisits();
+      showToast("Visit deleted");
+      applyFiltersAndRender();
+    }
+
+    function exportCsv() {
+      const cols = [
+        "id", "salesperson", "visit_date", "visit_time", "client_name",
+        "contact_person", "phone", "email", "location", "gps_coords",
+        "service_type", "purpose", "status", "potential_value", "next_followup", "notes"
+      ];
+      const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [cols.join(",")];
+      state.filteredVisits.forEach((row) => {
+        lines.push(cols.map((c) => csvEscape(row[c])).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `teamleader_sales_visits_${todayISO(0)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function captureGPS() {
+      if (!navigator.geolocation) {
+        alert("Geolocation is not supported in this browser.");
+        return;
+      }
+      el("gpsDisplay").textContent = "Fetching GPS coordinates...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const coords = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+          el("gps_coords").value = coords;
+          el("gpsDisplay").textContent = `GPS captured: ${coords}`;
+        },
+        () => {
+          el("gpsDisplay").textContent = "Unable to capture GPS (permission denied or unavailable).";
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      el("btnNewVisit").addEventListener("click", () => openModal());
+      el("btnEmptyAdd").addEventListener("click", () => openModal());
+      el("btnCloseModal").addEventListener("click", closeModal);
+      el("btnCancelModal").addEventListener("click", closeModal);
+      el("visitForm").addEventListener("submit", saveVisit);
+      el("btnGps").addEventListener("click", captureGPS);
+      el("btnPrint").addEventListener("click", () => window.print());
+      el("btnExportCsv").addEventListener("click", exportCsv);
+
+      el("visitModal").addEventListener("click", (e) => {
+        if (e.target === el("visitModal")) closeModal();
+      });
+
+      el("filterSearch").addEventListener("input", applyFiltersAndRender);
+      ["filterSalesperson", "filterStatus", "filterFrom", "filterTo"].forEach((id) => {
+        el(id).addEventListener("change", applyFiltersAndRender);
+      });
+      el("btnClearFilters").addEventListener("click", () => {
+        el("filterSearch").value = "";
+        el("filterSalesperson").value = "";
+        el("filterStatus").value = "";
+        el("filterFrom").value = "";
+        el("filterTo").value = "";
+        applyFiltersAndRender();
+      });
+
+      el("viewCardsBtn").addEventListener("click", () => {
+        state.viewMode = "cards";
+        el("viewCardsBtn").classList.add("active");
+        el("viewTableBtn").classList.remove("active");
+        renderAll();
+      });
+      el("viewTableBtn").addEventListener("click", () => {
+        state.viewMode = "table";
+        el("viewTableBtn").classList.add("active");
+        el("viewCardsBtn").classList.remove("active");
+        renderAll();
+      });
+
+      document.addEventListener("click", (e) => {
+        const editBtn = e.target.closest(".btn-edit");
+        if (editBtn) {
+          const id = Number(editBtn.dataset.id);
+          const visit = state.allVisits.find((v) => v.id === id);
+          if (visit) openModal(visit);
+          return;
+        }
+        const delBtn = e.target.closest(".btn-delete");
+        if (delBtn) deleteVisit(Number(delBtn.dataset.id));
+      });
+
+      document.addEventListener("change", (e) => {
+        const sel = e.target.closest(".quick-status-select");
+        if (sel) quickUpdateStatus(Number(sel.dataset.id), sel.value);
+      });
+
+      loadVisits();
+    });
+  </script>
+</body>
+</html>
