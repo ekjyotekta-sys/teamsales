@@ -478,13 +478,94 @@
 
     .hidden { display: none !important; }
 
+    /* Login Gate */
+    .login-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(10, 31, 110, 0.1);
+    }
+
+    .login-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .login-sub {
+      margin: 0 0 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .role-tab.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .login-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
     @media (max-width: 720px) {
       .company-address { text-align: left; }
       .visits-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
-      .toolbar-actions, .filter-bar, .visit-card-actions, .no-print, .modal-backdrop, .toast {
+      .toolbar-actions, .filter-bar, .visit-card-actions, .no-print, .modal-backdrop, .toast, .login-wrap {
         display: none !important;
       }
       body { background: #fff; }
@@ -517,16 +598,94 @@
     </div>
   </header>
 
+  <!-- Role Login Gate -->
+  <section id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <h2>Portal Login</h2>
+      <p class="login-sub">Select your role to view or update sales visits</p>
+
+      <div class="role-tabs" role="tablist">
+        <button type="button" id="tabSalesperson" class="role-tab active">Salesperson</button>
+        <button type="button" id="tabBoss" class="role-tab">Boss / Admin</button>
+      </div>
+
+      <div id="loginError" class="login-error hidden"></div>
+
+      <form id="loginFormSalesperson">
+        <div class="form-group">
+          <label for="loginSalespersonName">Salesperson Name *</label>
+          <input type="text" id="loginSalespersonName" required list="loginSalespersonList" placeholder="e.g. Rajesh Sharma" />
+          <datalist id="loginSalespersonList"></datalist>
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="loginSalespersonPass">Password *</label>
+          <input type="password" id="loginSalespersonPass" required placeholder="Enter your password" />
+          <small class="muted-hint">Demo accounts: Rajesh Sharma / Simranjeet Kaur / Vikram Malhotra (Password: 1234)</small>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">
+          Login as Salesperson
+        </button>
+        <div style="text-align:center; margin-top:10px;">
+          <button type="button" id="btnShowRegister" class="btn btn-ghost btn-small" style="border:none;">
+            New Salesperson? Create Account
+          </button>
+        </div>
+      </form>
+
+      <form id="registerFormSalesperson" class="hidden">
+        <div class="form-group">
+          <label for="regName">Full Name *</label>
+          <input type="text" id="regName" required placeholder="e.g. Amit Verma" />
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="regPass">Create Password *</label>
+          <input type="password" id="regPass" required minlength="4" placeholder="Min 4 characters" />
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="regPassConfirm">Confirm Password *</label>
+          <input type="password" id="regPassConfirm" required minlength="4" placeholder="Re-enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">
+          Create Account &amp; Login
+        </button>
+        <div style="text-align:center; margin-top:10px;">
+          <button type="button" id="btnBackToLogin" class="btn btn-ghost btn-small" style="border:none;">
+            Already have an account? Back to Login
+          </button>
+        </div>
+      </form>
+
+      <form id="loginFormBoss" class="hidden">
+        <div class="form-group">
+          <label for="loginBossUser">Boss Username *</label>
+          <input type="text" id="loginBossUser" required placeholder="e.g. boss" value="boss" />
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="loginBossPin">Boss Password *</label>
+          <input type="password" id="loginBossPin" required placeholder="Enter Boss password" />
+          <small class="muted-hint">Default Boss login: username <strong>boss</strong>, password <strong>boss123</strong></small>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">
+          Login as Boss
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <div id="appShell" class="hidden" style="display:flex; flex-direction:column; flex:1;">
   <section class="toolbar-wrap">
     <div class="toolbar">
       <div class="toolbar-title">
         <h1>Sales Visit Update Portal</h1>
-        <p>Log client meetings, update visit status &amp; track follow-ups</p>
+        <p id="portalSubtitle">Log client meetings, update visit status &amp; track follow-ups</p>
       </div>
       <div class="toolbar-actions">
+        <span id="userBadge" class="user-pill"></span>
         <button id="btnPrint" class="btn btn-outline" type="button">Print Report</button>
         <button id="btnExportCsv" class="btn btn-outline" type="button">Export CSV</button>
         <button id="btnNewVisit" class="btn btn-primary" type="button">+ Log Sales Visit</button>
+        <button id="btnChangePass" class="btn btn-outline" type="button">Change Password</button>
+        <button id="btnLogout" class="btn btn-outline" type="button">Logout</button>
       </div>
     </div>
   </section>
@@ -607,6 +766,7 @@
       <button id="btnEmptyAdd" class="btn btn-primary" type="button">+ Log First Visit</button>
     </div>
   </main>
+  </div>
 
   <div id="visitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
@@ -726,6 +886,35 @@
     </div>
   </div>
 
+  <!-- Change Password Modal -->
+  <div id="passModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passModalTitle">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h2 id="passModalTitle">Change Password</h2>
+        <button id="btnClosePassModal" class="icon-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="passForm" class="visit-form">
+        <div id="passError" class="login-error hidden"></div>
+        <div class="form-group">
+          <label for="curPass">Current Password *</label>
+          <input type="password" id="curPass" required />
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="newPass">New Password *</label>
+          <input type="password" id="newPass" required minlength="4" placeholder="Min 4 characters" />
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label for="confirmNewPass">Confirm New Password *</label>
+          <input type="password" id="confirmNewPass" required minlength="4" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnCancelPassModal" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <footer class="site-footer">
@@ -738,6 +927,8 @@
 
   <script>
     const STORAGE_KEY = "teamleader_sales_visits_v1";
+    const AUTH_KEY = "teamleader_auth_session_v1";
+    const USERS_KEY = "teamleader_users_v1";
 
     const STATUS_CLASS = {
       "Scheduled": "status-scheduled",
@@ -756,6 +947,8 @@
       allVisits: [],
       filteredVisits: [],
       viewMode: "cards",
+      session: null, // { role: "boss" | "salesperson", name: string, username: string }
+      users: [],
     };
 
     function todayISO(offsetDays = 0) {
@@ -884,6 +1077,15 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.allVisits));
     }
 
+    function getVisibleVisitsBase() {
+      if (!state.session) return [];
+      if (state.session.role === "boss") return state.allVisits;
+      const target = state.session.name.trim().toLowerCase();
+      return state.allVisits.filter(
+        (v) => (v.salesperson || "").trim().toLowerCase() === target
+      );
+    }
+
     function applyFiltersAndRender() {
       const q = el("filterSearch").value.trim().toLowerCase();
       const sp = el("filterSalesperson").value;
@@ -891,9 +1093,9 @@
       const from = el("filterFrom").value;
       const to = el("filterTo").value;
 
-      state.filteredVisits = state.allVisits
+      state.filteredVisits = getVisibleVisitsBase()
         .filter((v) => {
-          if (sp && v.salesperson !== sp) return false;
+          if (state.session?.role === "boss" && sp && v.salesperson !== sp) return false;
           if (st && v.status !== st) return false;
           if (from && v.visit_date < from) return false;
           if (to && v.visit_date > to) return false;
@@ -1050,6 +1252,7 @@
     function openModal(visit = null) {
       el("visitForm").reset();
       el("gpsDisplay").textContent = "";
+      const isSalesperson = state.session?.role === "salesperson";
 
       if (visit) {
         el("modalTitle").textContent = "Update Sales Visit";
@@ -1075,9 +1278,12 @@
         el("visitId").value = "";
         el("visit_date").value = todayISO(0);
         el("visit_time").value = new Date().toTimeString().slice(0, 5);
-        el("salesperson").value = localStorage.getItem("tl_last_salesperson") || "";
+        el("salesperson").value = isSalesperson
+          ? state.session.name
+          : (localStorage.getItem("tl_last_salesperson") || "");
       }
 
+      el("salesperson").readOnly = isSalesperson;
       el("visitModal").classList.remove("hidden");
       el("client_name").focus();
     }
@@ -1182,6 +1388,268 @@
       );
     }
 
+    function getSeedUsers() {
+      return [
+        { role: "boss", username: "boss", name: "Boss", password: "boss123" },
+        { role: "salesperson", username: "rajesh sharma", name: "Rajesh Sharma", password: "1234" },
+        { role: "salesperson", username: "simranjeet kaur", name: "Simranjeet Kaur", password: "1234" },
+        { role: "salesperson", username: "vikram malhotra", name: "Vikram Malhotra", password: "1234" },
+      ];
+    }
+
+    function loadUsers() {
+      const raw = localStorage.getItem(USERS_KEY);
+      if (!raw) {
+        state.users = getSeedUsers();
+        persistUsers();
+      } else {
+        try {
+          state.users = JSON.parse(raw) || getSeedUsers();
+        } catch {
+          state.users = getSeedUsers();
+        }
+      }
+      refreshLoginSuggestions();
+    }
+
+    function persistUsers() {
+      localStorage.setItem(USERS_KEY, JSON.stringify(state.users));
+      refreshLoginSuggestions();
+    }
+
+    function refreshLoginSuggestions() {
+      const dl = el("loginSalespersonList");
+      if (!dl) return;
+      dl.innerHTML = state.users
+        .filter((u) => u.role === "salesperson")
+        .map((u) => `<option value="${escapeHtml(u.name)}"></option>`)
+        .join("");
+    }
+
+    function showLoginError(msg) {
+      const box = el("loginError");
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+      } else {
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function applySessionUI() {
+      if (!state.session) {
+        el("loginScreen").classList.remove("hidden");
+        el("appShell").classList.add("hidden");
+        return;
+      }
+
+      el("loginScreen").classList.add("hidden");
+      el("appShell").classList.remove("hidden");
+
+      const isBoss = state.session.role === "boss";
+      el("userBadge").textContent = isBoss
+        ? "Boss (All Team Data)"
+        : `Salesperson: ${state.session.name}`;
+      el("portalSubtitle").textContent = isBoss
+        ? "Viewing all salespersons' visits, pipeline & follow-ups"
+        : `Showing only ${state.session.name}'s sales visits`;
+
+      el("filterSalesperson").classList.toggle("hidden", !isBoss);
+      if (!isBoss) el("filterSalesperson").value = "";
+
+      applyFiltersAndRender();
+    }
+
+    function setSession(session) {
+      state.session = session;
+      if (session) {
+        localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+      } else {
+        localStorage.removeItem(AUTH_KEY);
+      }
+      applySessionUI();
+    }
+
+    function showPassError(msg) {
+      const box = el("passError");
+      if (!msg) {
+        box.classList.add("hidden");
+        box.textContent = "";
+      } else {
+        box.textContent = msg;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function openPassModal() {
+      el("passForm").reset();
+      showPassError("");
+      el("passModal").classList.remove("hidden");
+      el("curPass").focus();
+    }
+
+    function closePassModal() {
+      el("passModal").classList.add("hidden");
+    }
+
+    function handleChangePassword(e) {
+      e.preventDefault();
+      if (!state.session) return;
+      const cur = el("curPass").value;
+      const next = el("newPass").value;
+      const confirm = el("confirmNewPass").value;
+
+      if (next.length < 4) {
+        showPassError("New password must be at least 4 characters.");
+        return;
+      }
+      if (next !== confirm) {
+        showPassError("New password and Confirm password do not match.");
+        return;
+      }
+
+      const idx = state.users.findIndex(
+        (u) =>
+          u.role === state.session.role &&
+          u.username === state.session.username
+      );
+      if (idx === -1 || state.users[idx].password !== cur) {
+        showPassError("Current password is incorrect.");
+        return;
+      }
+
+      state.users[idx].password = next;
+      persistUsers();
+      closePassModal();
+      showToast("Password updated successfully!");
+    }
+
+    function initAuth() {
+      loadUsers();
+
+      el("tabSalesperson").addEventListener("click", () => {
+        el("tabSalesperson").classList.add("active");
+        el("tabBoss").classList.remove("active");
+        el("loginFormSalesperson").classList.remove("hidden");
+        el("registerFormSalesperson").classList.add("hidden");
+        el("loginFormBoss").classList.add("hidden");
+        showLoginError("");
+      });
+
+      el("tabBoss").addEventListener("click", () => {
+        el("tabBoss").classList.add("active");
+        el("tabSalesperson").classList.remove("active");
+        el("loginFormBoss").classList.remove("hidden");
+        el("loginFormSalesperson").classList.add("hidden");
+        el("registerFormSalesperson").classList.add("hidden");
+        showLoginError("");
+      });
+
+      el("btnShowRegister").addEventListener("click", () => {
+        el("loginFormSalesperson").classList.add("hidden");
+        el("registerFormSalesperson").classList.remove("hidden");
+        showLoginError("");
+      });
+
+      el("btnBackToLogin").addEventListener("click", () => {
+        el("registerFormSalesperson").classList.add("hidden");
+        el("loginFormSalesperson").classList.remove("hidden");
+        showLoginError("");
+      });
+
+      el("loginFormSalesperson").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = el("loginSalespersonName").value.trim();
+        const pass = el("loginSalespersonPass").value;
+        const uname = name.toLowerCase();
+
+        const user = state.users.find(
+          (u) => u.role === "salesperson" && u.username === uname
+        );
+        if (!user) {
+          showLoginError("Salesperson account not found. Click 'Create Account' below to register.");
+          return;
+        }
+        if (user.password !== pass) {
+          showLoginError("Incorrect password.");
+          return;
+        }
+        showLoginError("");
+        el("loginSalespersonPass").value = "";
+        setSession({ role: "salesperson", name: user.name, username: user.username });
+      });
+
+      el("registerFormSalesperson").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = el("regName").value.trim();
+        const pass = el("regPass").value;
+        const confirm = el("regPassConfirm").value;
+        if (!name) {
+          showLoginError("Please enter your full name.");
+          return;
+        }
+        if (pass.length < 4) {
+          showLoginError("Password must be at least 4 characters.");
+          return;
+        }
+        if (pass !== confirm) {
+          showLoginError("Passwords do not match.");
+          return;
+        }
+        const uname = name.toLowerCase();
+        if (state.users.some((u) => u.role === "salesperson" && u.username === uname)) {
+          showLoginError("An account with this name already exists. Please login instead.");
+          return;
+        }
+        const newUser = { role: "salesperson", username: uname, name, password: pass };
+        state.users.push(newUser);
+        persistUsers();
+        showLoginError("");
+        el("registerFormSalesperson").reset();
+        setSession({ role: "salesperson", name: newUser.name, username: newUser.username });
+        showToast("Account created! Welcome, " + newUser.name);
+      });
+
+      el("loginFormBoss").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const uname = el("loginBossUser").value.trim().toLowerCase();
+        const pass = el("loginBossPin").value;
+        const boss = state.users.find(
+          (u) => u.role === "boss" && u.username === uname
+        );
+        if (!boss || boss.password !== pass) {
+          showLoginError("Incorrect Boss username or password.");
+          return;
+        }
+        showLoginError("");
+        el("loginBossPin").value = "";
+        setSession({ role: "boss", name: boss.name, username: boss.username });
+      });
+
+      el("btnLogout").addEventListener("click", () => {
+        setSession(null);
+      });
+
+      el("btnChangePass").addEventListener("click", openPassModal);
+      el("btnClosePassModal").addEventListener("click", closePassModal);
+      el("btnCancelPassModal").addEventListener("click", closePassModal);
+      el("passForm").addEventListener("submit", handleChangePassword);
+      el("passModal").addEventListener("click", (e) => {
+        if (e.target === el("passModal")) closePassModal();
+      });
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+        if (saved && saved.role && saved.username) {
+          state.session = saved;
+        }
+      } catch {
+        state.session = null;
+      }
+      applySessionUI();
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       el("btnNewVisit").addEventListener("click", () => openModal());
       el("btnEmptyAdd").addEventListener("click", () => openModal());
@@ -1240,6 +1708,7 @@
       });
 
       loadVisits();
+      initAuth();
     });
   </script>
 </body>
